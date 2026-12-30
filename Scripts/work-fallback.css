@@ -1,0 +1,94 @@
+.aero-work-fallback-active canvas {
+    visibility: hidden !important;
+}
+
+.aero-work-fallback {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding: clamp(1rem, 7vw, 5rem);
+    background: radial-gradient(ellipse, #f3f1ed 0%, rgb(243 241 237 / 88%) 55%, rgb(243 241 237 / 30%) 100%);
+}
+
+.aero-work-fallback__card {
+    display: block;
+    padding: 0.6rem 0.6rem 2.7rem;
+    background: #fff;
+    box-shadow: 0 0.8rem 2rem rgb(0 0 0 / 18%);
+    color: #120e0b;
+    text-decoration: none;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.aero-work-fallback__card:nth-child(1) {
+    transform: rotate(-3deg);
+}
+
+.aero-work-fallback__card:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.aero-work-fallback__card:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.aero-work-fallback__card:hover,
+.aero-work-fallback__card:focus-visible {
+    z-index: 1;
+    transform: translateY(-0.4rem) rotate(0);
+    box-shadow: 0 1.2rem 2.4rem rgb(0 0 0 / 24%);
+}
+
+.aero-work-fallback__card:focus-visible {
+    outline: 2px solid #4b6750;
+    outline-offset: 4px;
+}
+
+.aero-work-fallback__card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.aero-work-fallback__card span {
+    display: block;
+    padding-top: 0.7rem;
+    font-size: clamp(0.65rem, 1vw, 0.9rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+    .aero-work-fallback {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+        padding: 1.25rem;
+    }
+
+    .aero-work-fallback__card {
+        padding: 0.35rem 0.35rem 1.9rem;
+    }
+
+    .aero-work-fallback__card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 50%;
+    }
+
+    .aero-work-fallback__card span {
+        padding-top: 0.45rem;
+        font-size: 0.58rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aero-work-fallback__card {
+        transition: none;
+    }
+}
